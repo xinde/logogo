@@ -28,6 +28,11 @@
         ><button id="examples" data-icon="star" aria-haspopup="dialog" aria-controls="panel">例子</button
         ><button id="works" data-icon="folder">我的作品</button
         ><button id="save" data-icon="save">保存作品</button>
+        <button id="install" title="安装小龟编程" aria-label="安装小龟编程" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3M8 22h8M12 18v4M17 2v11m-4-4 4 4 4-4" />
+          </svg>
+        </button>
       </nav>
     </header>
     <div id="update" hidden>
@@ -114,10 +119,7 @@
         </div>
       </section>
     </main>
-    <footer id="pwa">
-      <span id="offline-state" role="status"></span>
-      <button id="install" data-icon="download" hidden>安装小龟编程</button>
-    </footer>
+    <div id="offline-state" role="status"></div>
     <dialog id="panel" aria-labelledby="title">
       <div class="bar">
         <h2 id="title"></h2>

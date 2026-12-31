@@ -199,7 +199,7 @@ main {
   display: grid;
   grid-template-columns: 42fr 58fr;
   gap: 22px;
-  height: max(495px, 100svh - 114px - var(--footer-space, 60px) - var(--update-space, 0px));
+  height: max(495px, 100svh - 114px - var(--update-space, 0px));
 }
 section,
 dialog {
@@ -635,11 +635,14 @@ dialog::backdrop {
   nav button {
     padding-inline: 6px;
   }
-  nav button:not(#examples) svg {
+  nav button:not(#examples, #install) svg {
     display: none;
   }
 }
 @media (max-width: 370px) {
+  header:has(#install:not([hidden])) h1 {
+    align-self: flex-start;
+  }
   nav button {
     padding: 9px 6px;
   }
@@ -663,7 +666,7 @@ textarea {
     height: 82px;
   }
   main {
-    height: max(480px, 100svh - 96px - var(--footer-space, 60px) - var(--update-space, 0px));
+    height: max(480px, 100svh - 96px - var(--update-space, 0px));
   }
 }
 
@@ -952,26 +955,29 @@ summary::-webkit-details-marker {
 #update:not([hidden]) + main {
   --update-space: 60px;
 }
-#pwa {
+#offline-state:not(:empty) {
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  text-align: center;
   margin-top: 18px;
   color: #205064;
   font-size: 14px;
 }
 #install {
-  background: white;
   color: #175bba;
-  box-shadow: 0 2px 0 #94cdbb;
+  padding: 0;
+  width: 44px;
+  height: 44px;
 }
-body:has(#pwa > #offline-state:empty + #install[hidden]) {
-  --footer-space: 0px;
+@media (max-width: 760px) {
+  #install {
+    position: absolute;
+    top: 11px;
+    right: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
 }
-#pwa:has(#offline-state:empty + #install[hidden]),
 #offline-state:empty,
 #install[hidden] {
   display: none;
