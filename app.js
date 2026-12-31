@@ -290,11 +290,6 @@ function changed(record = true) {
   }
   $("#undo").disabled = current < 1;
   $("#redo").disabled = current === historyList.length - 1;
-  document
-    .querySelectorAll("#samples button")
-    .forEach((b, i) =>
-      b.classList.toggle("current", samples[i][1] === input.value),
-    );
 }
 input.oninput = () => changed();
 function load(code, record = true) {
@@ -470,44 +465,36 @@ function choose(code) {
   run(false, true);
   $("main").scrollIntoView({ block: "nearest" });
 }
-const thumbs = [];
-function sampleList(target, count) {
-  samples.slice(0, count).forEach(([name, code, bg], i) => {
+const gallery = element("div", "");
+gallery.className = "gallery";
+function buildGallery() {
+  samples.forEach(([name, code, bg]) => {
     const btn = element("button", name, () => choose(code));
     btn.className = "sample";
     btn.style.setProperty("--bg", bg);
     const preview = element("canvas", "");
     preview.width = preview.height = 150;
     btn.prepend(preview);
-    target.append(btn);
-    if (!thumbs[i]) {
-      const w = new Worker("engine.js");
-      thumbs[i] = new Promise((resolve) => {
-        w.onmessage = ({ data }) => {
-          w.terminate();
-          if (data.image) resolve(data.image);
-          else console.error(data.error);
-        };
-        w.postMessage({
-          code: code
-            .replace(/setpensize \d+/g, "")
-            .replace("cs", "cs setpensize 10"),
-        });
-      });
-    }
-    thumbs[i].then((img) =>
-      preview
-        .getContext("2d")
-        .drawImage(img, 280, 100, 880, 880, 0, 0, 150, 150),
-    );
+    gallery.append(btn);
+    const worker = new Worker("engine.js");
+    worker.onmessage = ({ data }) => {
+      worker.terminate();
+      if (!data.image) return console.error(data.error);
+      preview.getContext("2d").drawImage(data.image, 280, 100, 880, 880, 0, 0, 150, 150);
+      data.image.close();
+    };
+    worker.postMessage({
+      code: code.replace(/setpensize \d+/g, "").replace("cs", "cs setpensize 10"),
+    });
   });
 }
-$("#more").onclick = () => {
+$("#examples").onclick = () => {
   openPanel("选择一个例子");
-  const list = element("div", "");
-  list.className = "gallery";
-  content.append(list);
-  sampleList(list, samples.length);
+  if (!gallery.childElementCount) buildGallery();
+  Array.from(gallery.children).forEach((button, i) => {
+    button.setAttribute("aria-current", String(samples[i][1] === input.value));
+  });
+  content.append(gallery);
 };
 const manual = $("#manual"),
   guide = $("#guide"),
@@ -764,7 +751,6 @@ $("#works").onclick = () => {
     content.append(row);
   }
 };
-sampleList($("#samples"), 6);
 load(samples[0][1]);
 locate();
 run(false, true);

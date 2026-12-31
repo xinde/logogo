@@ -15,7 +15,7 @@ body {
   margin: auto;
   width: min(1200px, 92%);
   min-height: 100vh;
-  padding-bottom: 58px;
+  padding-bottom: 14px;
   background:
     url(meadow.svg) center bottom/100% 155px no-repeat,
     linear-gradient(#c3ecff, #eafaff 75%);
@@ -78,8 +78,7 @@ body {
   scale: 1.4;
 }
 header,
-main,
-.examples {
+main {
   position: relative;
 }
 header,
@@ -200,7 +199,7 @@ main {
   display: grid;
   grid-template-columns: 42fr 58fr;
   gap: 22px;
-  height: clamp(495px, calc(100svh - 340px), 730px);
+  height: max(495px, 100svh - 174px);
 }
 section,
 dialog {
@@ -429,27 +428,13 @@ select {
   z-index: 3;
   box-shadow: 0 0 0 100vw #16395d80;
 }
-.examples {
-  margin-top: 24px;
-  padding: 0 22px 22px;
-}
-.examples .bar {
-  border: 0;
-  padding: 0;
-  height: 58px;
-}
-.examples svg {
+#examples svg {
   color: #efa219;
   fill: #ffd445;
 }
-#more {
-  color: #2975db;
-  font-size: 15px;
-}
-#samples,
 .gallery {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
 .sample {
@@ -460,7 +445,7 @@ select {
   border-radius: 15px;
 }
 .sample:hover,
-.sample.current {
+.sample[aria-current="true"] {
   border-color: #438af9;
   background: var(--bg);
 }
@@ -498,9 +483,6 @@ dialog::backdrop {
   padding: 12px;
   margin-bottom: 10px;
 }
-.gallery {
-  grid-template-columns: repeat(3, 1fr);
-}
 .row {
   display: flex;
   align-items: center;
@@ -524,9 +506,6 @@ dialog::backdrop {
   main {
     grid-template-columns: 46fr 54fr;
     gap: 14px;
-  }
-  #samples {
-    grid-template-columns: repeat(3, 1fr);
   }
   .sample canvas {
     max-width: 65px;
@@ -552,7 +531,7 @@ dialog::backdrop {
 }
 @media (max-width: 760px) {
   body {
-    padding: 0 12px 66px;
+    padding: 0 12px 18px;
     background-size:
       100% 80px,
       auto;
@@ -595,8 +574,7 @@ dialog::backdrop {
   .big {
     height: auto;
   }
-  .bar,
-  .examples .bar {
+  .bar {
     height: 48px;
   }
   .bar button {
@@ -621,11 +599,6 @@ dialog::backdrop {
   label {
     gap: 3px;
   }
-  .examples {
-    padding: 0 10px 12px;
-    margin-top: 15px;
-  }
-  #samples,
   .gallery {
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
@@ -658,6 +631,14 @@ dialog::backdrop {
     min-height: 30px;
   }
 }
+@media (max-width: 440px) {
+  nav button {
+    padding-inline: 6px;
+  }
+  nav button:not(#examples) svg {
+    display: none;
+  }
+}
 @media (max-width: 370px) {
   nav button {
     padding: 9px 6px;
@@ -682,20 +663,7 @@ textarea {
     height: 82px;
   }
   main {
-    height: clamp(480px, calc(100svh - 270px), 580px);
-  }
-  .examples {
-    margin-top: 18px;
-    padding-bottom: 14px;
-  }
-  .examples .bar {
-    height: 50px;
-  }
-  .sample canvas {
-    max-width: 60px;
-  }
-  body {
-    padding-bottom: 24px;
+    height: max(480px, 100svh - 156px);
   }
 }
 
