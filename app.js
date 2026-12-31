@@ -3,11 +3,15 @@ const input = $("#input"),
   paint = $("#paint"),
   numbers = $("#numbers"),
   statusBox = $("#status");
-const dialog = $("dialog"),
+const dialog = $("#panel"),
   content = $("#content"),
   canvas = $(".sheet canvas"),
   ctx = canvas.getContext("2d");
 const paths = {
+  fold: "M3 4H21V20H3ZM10 4V20M17 9L14 12L17 15",
+  search: "M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21",
+  down: "M6 9L12 15L18 9",
+  plus: "M5 12H19M12 5V19",
   book: "M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21",
   folder: "M2 7V4H9L12 7H22V20H2V7H20",
   save: "M4 3H17L21 7V21H3V3ZM8 3V10H16V3M8 21V15H16V21",
@@ -97,38 +101,110 @@ const hints = [
   "把 130 改成 90，看看花纹怎么变。",
 ];
 const docs = [
-  ["fd 80", "forward 前进 80 步"],
-  ["bk 50", "back 后退 50 步"],
-  ["rt 90", "right 向右转 90 度"],
-  ["lt 45", "left 向左转 45 度"],
-  ["repeat 4 [fd 90 rt 90]", "重复方括号里的动作 4 次，画出正方形"],
-  ["repeat 5 [fd repcount * 10]", "repcount 从 1 开始，告诉你这是第几次重复"],
   [
-    'setpc "red',
-    'setpencolor 换红笔。也可以试试 "blue 或 "green，颜色词只加开头的双引号',
-  ],
-  ["setpc 8", "用数字选颜色。8 到 19 是这里的 12 种彩虹色"],
-  ["setpensize 4", "把线条调到 4 步宽"],
-  ["pu", "penup 抬笔，移动时不留线"],
-  ["pd", "pendown 落笔，继续画线"],
-  ["cs", "clearscreen 清空画布，回到中心朝上"],
-  ["home", "回到中心，面向上方。记得先抬笔，避免画出连线"],
-  ["setxy 60 80", "移到坐标 (60, 80)，向右是 X 正方向，向上是 Y 正方向"],
-  ["seth 90", "setheading 面向右方，0 朝上，180 朝下"],
-  ["ht", "hideturtle 隐藏小龟"],
-  ["st", "showturtle 显示小龟"],
-  ["wait 60", "暂停 1 秒，每秒有 60 拍"],
-  ["print 2 + 3", "在舞台下方显示计算结果"],
-  [
-    'make "size 80\nfd :size',
-    "用 make 把 80 存进变量 size，加冒号可以取出这个数",
+    "移动转向",
+    "cmd",
+    [
+      ["前进", "fd 80", "让小龟向前走 80 步。数字越大，走得越远。", "forward"],
+      ["后退", "bk 50", "向后走 50 步，小龟的朝向保持不变。", "back"],
+      ["右转", "rt 90", "向右转 90 度，像拐过一个直角。", "right"],
+      ["左转", "lt 45", "向左转 45 度，连续转两次就是 90 度。", "left"],
+    ],
   ],
   [
-    "to box :n\n  repeat 4 [fd :n rt 90]\nend\nbox 100",
-    "用 to 和 end 定义一个新指令 box，再让它画边长为 100 的正方形",
+    "画笔颜色",
+    "pen",
+    [
+      [
+        "换颜色",
+        'setpc "red',
+        '换红笔。也可以试试 "blue 或 "green，颜色词只加开头的双引号。',
+        "setpencolor",
+      ],
+      ["彩虹色", "setpc 8", "用数字选颜色。8 到 19 是这里的 12 种彩虹色。"],
+      ["线条粗细", "setpensize 4", "把线条调到 4 步宽。"],
+      ["抬笔", "pu", "抬起画笔，移动时不留线。", "penup"],
+      ["落笔", "pd", "放下画笔，继续画线。", "pendown"],
+      ["清屏", "cs", "清空画布，回到中心朝上。", "clearscreen"],
+    ],
   ],
-  ["; 画一条直线", "分号后面是给人看的注释，小龟会跳过这一行剩下的文字"],
+  [
+    "循环控制",
+    "loop",
+    [
+      [
+        "重复",
+        "repeat 4 [fd 90 rt 90]",
+        "重复方括号里的动作 4 次，画出正方形。",
+      ],
+      [
+        "第几次",
+        "repeat 5 [fd repcount * 10]",
+        "repcount 从 1 开始，每次比上一次多走 10 步。",
+      ],
+      ["等待", "wait 60", "暂停 1 秒，每秒有 60 拍。"],
+    ],
+  ],
+  [
+    "数学运算",
+    "math",
+    [
+      ["加法", "print 2 + 3", "在舞台下方显示 2 加 3 的结果。"],
+      ["减法", "print 8 - 3", "8 减 3 等于 5。减号两边记得留空格。"],
+      ["乘法", "print 4 * 5", "星号代表乘法，4 乘 5 等于 20。"],
+      ["除法", "print 12 / 3", "斜线代表除法，12 除以 3 等于 4。"],
+      [
+        "随机数",
+        "fd random 100",
+        "随机前进 0 到 99 步。多运行几次，看看有什么不同。",
+      ],
+    ],
+  ],
+  [
+    "变量函数",
+    "variable",
+    [
+      [
+        "变量",
+        'make "size 80\nfd :size',
+        "把 80 存进变量 size，加冒号可以取出这个数。",
+      ],
+      [
+        "新指令",
+        "to box :n\n  repeat 4 [fd :n rt 90]\nend\nbox 100",
+        "用 to 和 end 定义一个新指令 box，再让它画边长为 100 的正方形。",
+      ],
+      [
+        "注释",
+        "; 画一条直线",
+        "分号后面是给人看的注释，小龟会跳过这一行剩下的文字。",
+      ],
+    ],
+  ],
+  [
+    "位置与显示",
+    "position",
+    [
+      ["回中心", "home", "回到中心，面向上方。记得先抬笔，避免画出连线。"],
+      [
+        "去坐标",
+        "setxy 60 80",
+        "移到坐标 (60, 80)，向右是 X 正方向，向上是 Y 正方向。",
+      ],
+      ["朝向", "seth 90", "面向右方，0 朝上，180 朝下。", "setheading"],
+      ["隐藏", "ht", "隐藏小龟，只看图画。", "hideturtle"],
+      ["显示", "st", "重新显示小龟。", "showturtle"],
+    ],
+  ],
 ];
+const colors = new Map();
+for (const [, tone, items] of docs) {
+  for (const [, code, , alias] of items) {
+    const word = code.split(/\s/)[0];
+    if (!colors.has(word)) colors.set(word, tone);
+    if (alias) colors.set(alias, tone);
+  }
+}
 function element(tag, text, click) {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -168,11 +244,13 @@ function highlight(badLine) {
           ? "str"
           : /^\d/.test(token)
             ? "num"
-            : /^(repeat|repcount|to|end|if|make|forever)$/i.test(token)
+            : /^(repeat|repcount|if|forever)$/i.test(token)
               ? "loop"
-              : /^[a-z]/i.test(token)
-                ? "cmd"
-                : "";
+              : /^end$/i.test(token)
+                ? "variable"
+                : /^[a-z]/i.test(token)
+                  ? colors.get(token.toLowerCase()) || "cmd"
+                  : "";
       paint.append(span);
     }
     paint.append("\n");
@@ -431,44 +509,190 @@ $("#more").onclick = () => {
   content.append(list);
   sampleList(list, samples.length);
 };
-$("#guide").onclick = () => {
-  openPanel("语法手册");
-  const search = element("input", "");
-  search.placeholder = "搜索指令或动作，比如 fd、前进、右转";
-  search.type = "search";
-  search.setAttribute("aria-label", "搜索语法");
-  const list = element("div", "");
-  content.append(search, list);
-  search.oninput = () => {
-    list.replaceChildren();
-    for (const [code, help] of docs) {
-      if (
-        !(code + " " + help)
-          .toLowerCase()
-          .includes(search.value.trim().toLowerCase())
-      )
-        continue;
-      const row = element("div", ""),
-        text = element("span", help);
-      row.className = "row";
-      text.prepend(element("code", code));
-      row.append(
-        text,
-        element("button", "插入", () => {
-          dialog.close();
-          input.selectionStart = input.selectionEnd = input.value.length;
-          insert((input.value ? "\n" : "") + code);
-          input.scrollTop = input.scrollHeight;
-        }),
-      );
-      list.append(row);
-    }
-    if (!list.children.length)
-      list.textContent = "没找到，试试「前进」或「重复」。";
-  };
-  search.oninput();
-  search.focus();
+const manual = $("#manual"),
+  guide = $("#guide"),
+  groups = $("#groups"),
+  query = $("#query");
+const narrow = matchMedia("(max-width: 1000px)");
+let collapsed = false;
+function layoutManual() {
+  if (manual.open) manual.close();
+  if (!narrow.matches && !collapsed) manual.open = true;
+  guide.setAttribute("aria-expanded", String(manual.open));
+}
+layoutManual();
+narrow.onchange = layoutManual;
+guide.onclick = () => {
+  if (narrow.matches) manual.showModal();
+  else {
+    collapsed = false;
+    layoutManual();
+    query.focus();
+  }
+  guide.setAttribute("aria-expanded", "true");
 };
+manual.onclose = () => guide.setAttribute("aria-expanded", String(manual.open));
+$("#fold").onclick = () => {
+  if (!narrow.matches) collapsed = true;
+  manual.close();
+  guide.setAttribute("aria-expanded", "false");
+  guide.focus();
+};
+manual.onclick = (e) => {
+  if (e.target === manual && e.clientX > manual.getBoundingClientRect().right)
+    manual.close();
+};
+
+function addCommand(code) {
+  if (narrow.matches) manual.close();
+  const before = input.value.slice(0, input.selectionStart),
+    after = input.value.slice(input.selectionEnd);
+  const line = before.split("\n").pop(),
+    indent = line.match(/^\s*/)[0];
+  const prefix = line.trim() ? "\n" + indent : "";
+  const suffix = after && !after.startsWith("\n") ? "\n" + indent : "";
+  const block = prefix + code.replaceAll("\n", "\n" + indent);
+  insert(block + suffix);
+  const pos = before.length + block.length;
+  input.setSelectionRange(pos, pos);
+  const y =
+    (input.value.slice(0, pos).split("\n").length - 1) *
+    parseFloat(getComputedStyle(input).lineHeight);
+  if (y < input.scrollTop || y + 65 > input.scrollTop + input.clientHeight)
+    input.scrollTop = Math.max(0, y - input.clientHeight / 2);
+  sync();
+}
+const tip = element("div", "");
+tip.className = "detail";
+tip.hidden = true;
+document.body.append(tip);
+function hideTip() {
+  tip.hidden = true;
+}
+groups.onscroll = hideTip;
+window.addEventListener("scroll", hideTip);
+window.addEventListener("resize", hideTip);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") hideTip();
+});
+const marker = element("div", "");
+marker.className = "drop-line";
+marker.hidden = true;
+$(".source").append(marker);
+let dragging = "";
+function commandButton([name, code, help, alias]) {
+  const button = element("button", name, () => {
+    hideTip();
+    addCommand(code);
+  });
+  const snippet =
+    code.split(/[\n\[]/)[0].trim() +
+    (code.includes("[") && !code.includes("\n") ? " [ … ]" : "");
+  button.append(
+    element("code", name === "第几次" ? "repcount" : snippet),
+    icon("plus"),
+    element("small", help),
+  );
+  button.setAttribute("aria-description", help + " " + code);
+  const explain = () => {
+    if (narrow.matches || dragging) return;
+    tip.replaceChildren(
+      element("strong", alias ? `${name} · ${alias}` : name),
+      element("div", help),
+      element("code", code),
+    );
+    const box = button.getBoundingClientRect();
+    tip.hidden = false;
+    tip.style.left = box.right + 14 + "px";
+    tip.style.top =
+      Math.max(6, Math.min(box.top, innerHeight - tip.offsetHeight - 8)) + "px";
+  };
+  button.onmouseenter = explain;
+  button.onfocus = explain;
+  button.onmouseleave = hideTip;
+  button.onblur = hideTip;
+  button.draggable = true;
+  button.ondragstart = (e) => {
+    if (narrow.matches) {
+      e.preventDefault();
+      return;
+    }
+    hideTip();
+    dragging = code;
+    e.dataTransfer.effectAllowed = "copy";
+    e.dataTransfer.setData("text/plain", code);
+  };
+  button.ondragend = () => {
+    dragging = "";
+    marker.hidden = true;
+  };
+  return button;
+}
+function dropLine(e) {
+  const style = getComputedStyle(input),
+    h = parseFloat(style.lineHeight),
+    top = parseFloat(style.paddingTop) - input.scrollTop;
+  const lines = input.value.split("\n");
+  const i = Math.max(
+    0,
+    Math.min(
+      lines.length,
+      Math.round((e.clientY - input.getBoundingClientRect().top - top) / h),
+    ),
+  );
+  marker.style.top =
+    Math.min(input.clientHeight - 3, Math.max(0, top + i * h)) + "px";
+  return i === lines.length
+    ? input.value.length
+    : lines.slice(0, i).join("\n").length + (i ? 1 : 0);
+}
+input.ondragover = (e) => {
+  if (dragging) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+    dropLine(e);
+    marker.hidden = false;
+  }
+};
+input.ondragleave = () => (marker.hidden = true);
+input.ondrop = (e) => {
+  if (!dragging) return;
+  e.preventDefault();
+  marker.hidden = true;
+  const offset = dropLine(e);
+  input.setSelectionRange(offset, offset);
+  addCommand(dragging);
+};
+const expanded = new Set(["移动转向"]);
+function renderManual() {
+  const term = query.value.trim().toLowerCase();
+  groups.replaceChildren();
+  hideTip();
+  for (const [name, tone, items] of docs) {
+    const matches = items.filter((item) =>
+      [name, ...item].join(" ").toLowerCase().includes(term),
+    );
+    if (!matches.length) continue;
+    const group = element("details", ""),
+      summary = element("summary", name);
+    group.className = tone;
+    summary.append(icon("down"));
+    group.open = !!term || expanded.has(name);
+    group.ontoggle = () => {
+      if (!term && group.isConnected) {
+        if (group.open) expanded.add(name);
+        else expanded.delete(name);
+      }
+    };
+    group.append(summary, ...matches.map(commandButton));
+    groups.append(group);
+  }
+  if (!groups.children.length)
+    groups.append(element("p", "没找到，试试「前进」或「重复」。"));
+  groups.scrollTop = 0;
+}
+query.oninput = renderManual;
+renderManual();
 const storageKey = "logogo.works.v1";
 function works() {
   const items = JSON.parse(localStorage.getItem(storageKey) ?? "[]");

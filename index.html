@@ -12,12 +12,34 @@
         <img src="turtle.svg" alt="" />小龟编程 <b>Logo<span>Go</span></b>
       </h1>
       <nav>
-        <button id="guide" data-icon="book">语法手册</button
+        <button
+          id="guide"
+          data-icon="book"
+          aria-controls="manual"
+          aria-expanded="false"
+        >
+          语法手册</button
         ><button id="works" data-icon="folder">我的作品</button
         ><button id="save" data-icon="save">保存作品</button>
       </nav>
     </header>
     <main>
+      <dialog id="manual" aria-labelledby="manual-name">
+        <div class="bar">
+          <h2 id="manual-name" data-icon="book">语法手册</h2>
+          <button id="fold" data-icon="fold" title="收起手册"></button>
+        </div>
+        <div class="lookup" data-icon="search">
+          <input
+            id="query"
+            type="search"
+            aria-label="搜索指令"
+            placeholder="搜索指令或动作"
+          />
+        </div>
+        <div id="groups"></div>
+        <div class="guide-tip">点击<span>或拖动</span>指令，插入代码</div>
+      </dialog>
       <section class="editor">
         <div class="bar">
           <h2 data-icon="code">代码编辑器</h2>
@@ -87,7 +109,7 @@
       </div>
       <div id="samples"></div>
     </section>
-    <dialog>
+    <dialog id="panel">
       <div class="bar">
         <h2 id="title"></h2>
         <button id="close" title="关闭">×</button>
