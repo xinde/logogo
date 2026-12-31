@@ -199,7 +199,7 @@ main {
   display: grid;
   grid-template-columns: 42fr 58fr;
   gap: 22px;
-  height: max(495px, 100svh - 174px);
+  height: max(495px, 100svh - 114px - var(--footer-space, 60px));
 }
 section,
 dialog {
@@ -663,7 +663,7 @@ textarea {
     height: 82px;
   }
   main {
-    height: max(480px, 100svh - 156px);
+    height: max(480px, 100svh - 96px - var(--footer-space, 60px));
   }
 }
 
@@ -941,6 +941,11 @@ summary::-webkit-details-marker {
   color: #175bba;
   box-shadow: 0 2px 0 #94cdbb;
 }
+body:has(#pwa > #offline-state:empty + #install[hidden]) {
+  --footer-space: 0px;
+}
+#pwa:has(#offline-state:empty + #install[hidden]),
+#offline-state:empty,
 #install[hidden] {
   display: none;
 }

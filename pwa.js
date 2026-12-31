@@ -31,18 +31,15 @@
     } else if (ios) {
       openPanel("添加到主屏幕");
       document.getElementById("content").textContent =
-        "用 Safari 打开本页，轻点「分享」，选择「添加到主屏幕」，再点「添加」。第一次从主屏幕打开时，请保持联网，直到看到「已可离线使用」。";
+        "用 Safari 打开本页，轻点「分享」，选择「添加到主屏幕」，再点「添加」。第一次从主屏幕打开时，请保持联网，让应用下载离线资源。";
     }
   };
 
   if (!("serviceWorker" in navigator)) return;
   const sw = navigator.serviceWorker;
-  function ready() {
-    if (sw.controller) state.textContent = navigator.onLine ? "已可离线使用" : "正在离线使用";
-  }
-  for (const event of ["online", "offline"]) window.addEventListener(event, ready);
-  sw.addEventListener("controllerchange", ready);
-  ready();
+  sw.addEventListener("controllerchange", () => {
+    if (sw.controller) state.textContent = "";
+  });
   sw.register("./sw.js", { updateViaCache: "none" })
     .then(registration => {
       const worker = registration.installing;

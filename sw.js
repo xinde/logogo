@@ -1,6 +1,6 @@
 // Keep the current page and its drawing workers on one release until it closes.
 const prefix = `logogo:${self.registration.scope}:`;
-const current = prefix + "v2";
+const current = prefix + "v3";
 const base = self.registration.scope;
 const assets = new Set([
   "index.html", "style.css", "app.js", "pwa.js", "engine.js",
