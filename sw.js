@@ -1,6 +1,6 @@
 // Wait for an explicit update request or for all old windows to close.
 const prefix = `logogo:${self.registration.scope}:`;
-const current = prefix + "v5";
+const current = prefix + "v6";
 const base = self.registration.scope;
 const assets = new Set([
   "index.html", "style.css", "app.js", "pwa.js", "engine.js",
