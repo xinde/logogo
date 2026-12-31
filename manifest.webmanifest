@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "小龟编程 LogoGo",
+  "short_name": "小龟编程",
+  "description": "用 Logo 指令带小龟画画，探索循环、颜色和图形。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#c3ecff",
+  "background_color": "#c3ecff",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icons/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "icons/maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

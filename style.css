@@ -957,3 +957,22 @@ summary::-webkit-details-marker {
   pointer-events: none;
   background: var(--blue);
 }
+#pwa {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  color: #205064;
+  font-size: 14px;
+}
+#install {
+  background: white;
+  color: #175bba;
+  box-shadow: 0 2px 0 #94cdbb;
+}
+#install[hidden] {
+  display: none;
+}

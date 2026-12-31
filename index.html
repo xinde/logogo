@@ -3,6 +3,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>小龟编程 · LogoGo</title>
+  <meta name="theme-color" content="#c3ecff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="小龟编程" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="turtle.svg" />
   <link rel="stylesheet" href="style.css" />
   <body>
@@ -109,6 +115,10 @@
       </div>
       <div id="samples"></div>
     </section>
+    <footer id="pwa">
+      <span id="offline-state" role="status"></span>
+      <button id="install" data-icon="download" hidden>安装小龟编程</button>
+    </footer>
     <dialog id="panel">
       <div class="bar">
         <h2 id="title"></h2>
@@ -117,5 +127,6 @@
       <div id="content"></div>
     </dialog>
     <script src="app.js"></script>
+    <script src="pwa.js"></script>
   </body>
 </html>
