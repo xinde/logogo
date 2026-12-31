@@ -1,6 +1,6 @@
-// Keep the current page and its drawing workers on one release until it closes.
+// Wait for an explicit update request or for all old windows to close.
 const prefix = `logogo:${self.registration.scope}:`;
-const current = prefix + "v3";
+const current = prefix + "v4";
 const base = self.registration.scope;
 const assets = new Set([
   "index.html", "style.css", "app.js", "pwa.js", "engine.js",
@@ -15,6 +15,10 @@ self.addEventListener("install", event => {
     const cache = await caches.open(current);
     await cache.addAll([...assets].map(url => new Request(url, { cache: "reload" })));
   })());
+});
+
+self.addEventListener("message", event => {
+  if (event.data?.type === "APPLY_UPDATE") event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", event => {

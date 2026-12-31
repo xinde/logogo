@@ -751,6 +751,23 @@ $("#works").onclick = () => {
     content.append(row);
   }
 };
-load(samples[0][1]);
+const updateDraftKey = "logogo.update-draft.v1";
+let draft;
+try {
+  draft = JSON.parse(sessionStorage.getItem(updateDraftKey));
+  sessionStorage.removeItem(updateDraftKey);
+} catch {
+  // Private browsing can disable storage.
+}
+const restoring = typeof draft?.code === "string";
+load(restoring ? draft.code : samples[0][1]);
 locate();
-run(false, true);
+if (restoring) {
+  input.setSelectionRange(draft.start, draft.end);
+  input.scrollTop = draft.scrollTop;
+  input.scrollLeft = draft.scrollLeft;
+  sync();
+  message("已更新，代码已保留。点击运行代码重新绘图。");
+} else {
+  run(false, true);
+}

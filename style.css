@@ -199,7 +199,7 @@ main {
   display: grid;
   grid-template-columns: 42fr 58fr;
   gap: 22px;
-  height: max(495px, 100svh - 114px - var(--footer-space, 60px));
+  height: max(495px, 100svh - 114px - var(--footer-space, 60px) - var(--update-space, 0px));
 }
 section,
 dialog {
@@ -663,7 +663,7 @@ textarea {
     height: 82px;
   }
   main {
-    height: max(480px, 100svh - 96px - var(--footer-space, 60px));
+    height: max(480px, 100svh - 96px - var(--footer-space, 60px) - var(--update-space, 0px));
   }
 }
 
@@ -924,6 +924,33 @@ summary::-webkit-details-marker {
   height: 3px;
   pointer-events: none;
   background: var(--blue);
+}
+#update:not([hidden]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+#update button {
+  padding: 0 12px;
+  min-height: 36px;
+}
+#refresh {
+  background: var(--blue);
+  color: white;
+}
+#later {
+  color: #526988;
+}
+#update:not([hidden]) + main {
+  --update-space: 60px;
 }
 #pwa {
   position: relative;
