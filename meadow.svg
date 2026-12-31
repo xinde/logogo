@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 170" preserveAspectRatio="none">
+ <defs>
+ <g id="flower"><path d="M0 0V30Q-15 25-13 17Q-6 15 0 26Q8 10 14 16Q16 23 0 30" fill="#58b976" stroke="#58b976" stroke-width="3"/><path d="M0-6C-10-23-23-6-10 0C-29 8-8 22-5 10C-1 28 17 16 9 6C29 10 23-13 9-6C15-21-2-24 0-6" fill="white"/><circle r="6" fill="#ffbc38"/></g>
+ <path id="grass" d="M0 0q-8-26 5-5q6-32 6-3q22-23 7 6" fill="#75cd84"/>
+ </defs>
+ <path fill="#bcecc5" d="M0 4Q126 22 326 123Q485 37 800 142Q1360-6 1440 25V170H0"/>
+ <path fill="#93deac" d="M0 77Q170 32 460 150Q760 65 1020 148Q1200 40 1440 8V170H0"/>
+ <path fill="#b7ea95" d="M0 65Q260 115 470 128Q810 80 1030 149Q1310 126 1440 65V170H0"/>
+ <use href="#flower" x="42" y="73"/><use href="#flower" transform="translate(113 124) scale(.7)"/><use href="#flower" x="1372" y="112"/><use href="#flower" transform="translate(1410 76) scale(.6)"/>
+ <use href="#grass" x="75" y="124"/><use href="#grass" x="242" y="145"/><use href="#grass" x="1230" y="145"/><use href="#grass" x="1320" y="121"/>
+</svg>

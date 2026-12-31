@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>小龟编程 · LogoGo</title>
+  <link rel="icon" href="turtle.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <header>
+      <h1>
+        <img src="turtle.svg" alt="" />小龟编程 <b>Logo<span>Go</span></b>
+      </h1>
+      <nav>
+        <button id="guide" data-icon="book">语法手册</button
+        ><button id="works" data-icon="folder">我的作品</button
+        ><button id="save" data-icon="save">保存作品</button>
+      </nav>
+    </header>
+    <main>
+      <section class="editor">
+        <div class="bar">
+          <h2 data-icon="code">代码编辑器</h2>
+          <button id="undo" data-icon="undo" title="撤销"></button
+          ><button id="redo" data-icon="redo" title="重做"></button
+          ><button id="erase" data-icon="trash" title="清空代码"></button>
+        </div>
+        <div class="source">
+          <pre id="numbers" aria-hidden="true"></pre>
+          <pre id="paint" aria-hidden="true"></pre>
+          <textarea
+            id="input"
+            aria-label="Logo 代码"
+            placeholder="试试输入 fd 100"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            wrap="off"
+          ></textarea>
+        </div>
+        <div id="status" role="status"></div>
+        <div class="actions">
+          <button id="run" data-icon="play">运行代码</button
+          ><button id="check" data-icon="check">检查代码</button>
+        </div>
+      </section>
+      <section class="board">
+        <div class="bar">
+          <h2 data-icon="palette">绘画舞台</h2>
+          <button
+            id="grid"
+            data-icon="grid"
+            title="显示或隐藏网格"
+            aria-pressed="true"
+          ></button
+          ><button id="clear" data-icon="broom" title="清空画布"></button
+          ><button id="download" data-icon="download" title="下载图片"></button
+          ><button
+            id="expand"
+            data-icon="expand"
+            title="放大或还原舞台"
+          ></button>
+        </div>
+        <div class="stage dots">
+          <div class="sheet">
+            <canvas width="1440" height="1080" aria-label="小龟的画布"></canvas
+            ><img src="cursor.svg" id="cursor" alt="小龟" />
+          </div>
+          <output hidden></output>
+        </div>
+        <div class="foot">
+          <img src="cursor.svg" alt="" /><span id="pos"></span
+          ><label data-icon="speed"
+            >速度<select id="speed" aria-label="绘画速度">
+              <option value="4">慢速</option>
+              <option value="1" selected>正常</option>
+              <option value="0">极速</option>
+            </select></label
+          >
+        </div>
+      </section>
+    </main>
+    <section class="examples">
+      <div class="bar">
+        <h2 data-icon="star">试试这些例子</h2>
+        <button id="more">更多例子 ›</button>
+      </div>
+      <div id="samples"></div>
+    </section>
+    <dialog>
+      <div class="bar">
+        <h2 id="title"></h2>
+        <button id="close" title="关闭">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
